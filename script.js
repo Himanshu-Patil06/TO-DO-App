@@ -4,7 +4,10 @@ let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
 const new_task = (task) => {
     const div = document.createElement("div");
-    div.classList.add("task-card-unchecked")
+
+
+    div.classList.add("task-card")
+    div.classList.add((task.completed) ? "completed" : "uncompleted")
     div.innerHTML =
         `<input type="checkbox" ${task.completed ? "checked" : ""} data-id="${task.id}" />
         <p>${task.text}</p>
@@ -52,7 +55,8 @@ taskList.addEventListener("change", function (event) {
         localStorage.setItem("tasks", JSON.stringify(tasks))
         let taskCard = event.target.parentElement;
         let completed = event.target.checked;
-        taskCard.classList.toggle("task-card-checked", completed)
+        taskCard.classList.toggle("completed", completed)
+        taskCard.classList.toggle("uncompleted", !completed)
     }
 })
 

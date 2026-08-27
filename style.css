@@ -1,9 +1,9 @@
-*{
-    margin: 0px;
-    padding: 0px;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
     font-family: 'Times New Roman', Times, serif;
 }
-
 
 .container{
 height: 100vh;
@@ -27,14 +27,16 @@ gap: 20px;
     font-size: 15px;
 }
 
-.input-area{
+.input-area {
     display: flex;
     flex-direction: row;
     gap: 10px;
+    width: min(90%, 400px);
 }
 
-.input-area input{
-    width: 300px;
+.input-area input {
+    width: 100%;
+    min-width: 0;
     padding: 12px 15px;
     font-size: 16px;
     border: 1px solid #ddd;
@@ -66,30 +68,33 @@ gap: 20px;
   scrollbar-width: none;
    
 }
-.task-card-unchecked{
+.task-card {
     display: flex;
-   align-items: center;
-   width: 400px;
-   background-color: #f8f9fa;
-   padding: 15px;
-   margin: 10px 0;
-   gap: 12px;
-   border: 1px solid #e5e7eb;
-   border-radius: 10px;
-   transition: 0.2s;
-  
+    align-items: center;
+    width: min(90vw, 400px);
+    background-color: #f8f9fa;
+    padding: 15px;
+    margin: 10px 0;
+    gap: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    transition: 0.2s;
 }
-.task-card-checked{
-    background-color:#777;
-    text-decoration: line-through;
+
+.task-card.uncompleted{
+    background-color: #f8f9fa;
 }
-.task-card-unchecked p{
+.task-card.completed{
+    background-color: #777;
+}
+
+.task-card p{
     flex: 1;
-    font-size: 20px;
+    font-size: 16px;
 
 }
 
-.task-card-unchecked button{
+.task-card button{
     display: flex;
     align-items: center;
     justify-content: center;
@@ -102,6 +107,6 @@ gap: 20px;
     transition: 0.2s;
    
 }
-.task-card-unchecked button:hover {
+.task-card button:hover {
     background-color: #fee2e2;
 }
